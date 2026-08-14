@@ -70,7 +70,7 @@ Each HTTP endpoint maps to one or two MCP tool calls and answers with a compact 
 
 ## Disclaimer
 
-This is an independent project and is not affiliated with, endorsed by, or in any way officially connected with Roblox Corporation. All trademarks, service marks, and logos referenced herein are the property of their respective owners. The software is provided "as is" without warranties of any kind, and the author accepts no liability for any damages arising from its use.
+Full disclaimer of liability. This is an independent project and is not affiliated with, endorsed by, or in any way officially connected with Roblox Corporation. All trademarks, service marks, and logos referenced herein are the property of their respective owners. The software is provided "as is" without warranties of any kind. To the fullest extent permitted by law, the author assumes no liability whatsoever for any damages, losses, or consequences arising from its use.
 
 ## License
 
