@@ -1,12 +1,12 @@
 # studio_mcp_daemon
 
-HTTP bridge for driving Roblox Studio from scripts (PowerShell, Python, etc.).
+HTTP bridge for driving Roblox Studio from an external AI agent or script.
 
 It talks to a Roblox Studio MCP proxy binary (`StudioMCP.exe`) over its stdio JSON-RPC interface and exposes a set of small HTTP services on `127.0.0.1`. The proxy process is spawned automatically and restarted if it disconnects.
 
 ## Why
 
-Editing Roblox games from an agent/script usually means fighting with MCP over a chat interface. This daemon turns that into simple HTTP calls you can issue from any language:
+Editing Roblox games from an agent usually means fighting with MCP over a chat interface. This daemon turns that into simple HTTP calls you can issue from any language or agent framework:
 
 ```powershell
 # Run Luau code on the client during a test session
@@ -21,7 +21,7 @@ Invoke-RestMethod http://127.0.0.1:43902/stop  -Method Post -Body '{}' -ContentT
 ## Prerequisites
 
 - Windows + Roblox Studio with a Roblox Studio MCP proxy binary named `StudioMCP.exe` installed into a version folder under `%LOCALAPPDATA%\Roblox\Versions\version-*\`.
-- Go 1.20+ to build (or just download a release).
+- Go 1.20+ to build (or use a pre-built release).
 
 ## Configuration
 
@@ -40,14 +40,6 @@ go build -o studio_mcp_daemon.exe .
 
 Run with `-h` to see flags. Point a browser at `http://127.0.0.1:43900/` for the full endpoint reference.
 
-The code is split across three files (one `main` package, one binary):
-
-| File          | Contents                                                          |
-|---------------|-------------------------------------------------------------------|
-| `main.go`     | entry point, flags, proxy auto-detection (`-exe` / `STUDIO_MCP_EXE`) |
-| `core.go`     | daemon core: JSON-RPC plumbing, proxy spawn/manager, keepalive    |
-| `goroutines.go` | all five HTTP service goroutines (43900–43904)                    |
-
 ## Ports
 
 | Port  | Service   | Purpose                                                                 |
@@ -60,6 +52,14 @@ The code is split across three files (one `main` package, one binary):
 
 Every port serves `GET /` and `GET /help` with the same documentation.
 
+## How it works
+
+- `core.go` — daemon core: JSON-RPC plumbing over the proxy's stdio, automatic proxy spawn/restart, active-studio keepalive.
+- `goroutines.go` — the five HTTP service goroutines (ports 43900–43904).
+- `main.go` — entry point, flags, proxy auto-detection.
+
+Each HTTP endpoint maps to one or two MCP tool calls and answers with a compact JSON body: `{"result": "...", "error": ""}`.
+
 ## Included game scripts
 
 `scripts/` contains Luau scripts used to build game content from an agent, pushed into Studio via the daemon:
@@ -68,13 +68,9 @@ Every port serves `GET /` and `GET /help` with the same documentation.
 - `remover.lua` — "Remover" tool: hovers highlight build pieces and removes them with a click.
 - `create_hammer.lua`, `fix_hammer.lua`, `fix_hammer2.lua` — earlier iterations / patch history.
 
-They are run inside Studio (through `execute_luau`) to build/patch `ServerStorage`, `StarterPack`, and the RemoteEvents used by the tools.
+## Disclaimer
 
-## How it works
-
-- `manager` goroutine spawns the proxy and reads JSON-RPC responses from its stdout; it restarts the proxy if the process dies.
-- `keepalive` re-selects the active Studio instance after (re)connects.
-- Each HTTP service maps to one or two MCP tool calls and answers with a compact JSON body: `{"result": "...", "error": ""}`.
+This is an independent project and is not affiliated with, endorsed by, or in any way officially connected with Roblox Corporation. "Roblox" and "Roblox Studio" are registered trademarks of Roblox Corporation. The software is provided "as is" without warranties of any kind. AI agents can make mistakes — always back up your project and review changes (git diffs, Studio undo) before running automation. You are responsible for compliance with Roblox Terms of Service.
 
 ## License
 
