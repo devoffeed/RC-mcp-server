@@ -34,11 +34,19 @@ The proxy path is resolved in this order:
 ## Build & run
 
 ```powershell
-go build -o studio_mcp_daemon.exe studio_mcp_daemon.go
+go build -o studio_mcp_daemon.exe .
 .\studio_mcp_daemon.exe
 ```
 
 Run with `-h` to see flags. Point a browser at `http://127.0.0.1:43900/` for the full endpoint reference.
+
+The code is split across three files (one `main` package, one binary):
+
+| File          | Contents                                                          |
+|---------------|-------------------------------------------------------------------|
+| `main.go`     | entry point, flags, proxy auto-detection (`-exe` / `STUDIO_MCP_EXE`) |
+| `core.go`     | daemon core: JSON-RPC plumbing, proxy spawn/manager, keepalive    |
+| `goroutines.go` | all five HTTP service goroutines (43900–43904)                    |
 
 ## Ports
 
