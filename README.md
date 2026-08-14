@@ -57,3 +57,7 @@ Every port serves `GET /` and `GET /help` with the same documentation.
 - `manager` goroutine spawns the proxy and reads JSON-RPC responses from its stdout; it restarts the proxy if the process dies.
 - `keepalive` re-selects the active Studio instance after (re)connects.
 - Each HTTP service maps to one or two MCP tool calls and answers with a compact JSON body: `{"result": "...", "error": ""}`.
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).
