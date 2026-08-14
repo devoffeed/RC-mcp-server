@@ -70,7 +70,7 @@ Each HTTP endpoint maps to one or two MCP tool calls and answers with a compact 
 
 ## Disclaimer
 
-This is an independent project and is not affiliated with, endorsed by, or in any way officially connected with Roblox Corporation. "Roblox" and "Roblox Studio" are registered trademarks of Roblox Corporation. The software is provided "as is" without warranties of any kind. AI agents can make mistakes — always back up your project and review changes (git diffs, Studio undo) before running automation. You are responsible for compliance with Roblox Terms of Service.
+This is an independent project and is not affiliated with, endorsed by, or in any way officially connected with Roblox Corporation. All trademarks, service marks, and logos referenced herein are the property of their respective owners. The software is provided "as is" without warranties of any kind, and the author accepts no liability for any damages arising from its use.
 
 ## License
 
