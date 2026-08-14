@@ -52,6 +52,16 @@ Run with `-h` to see flags. Point a browser at `http://127.0.0.1:43900/` for the
 
 Every port serves `GET /` and `GET /help` with the same documentation.
 
+## Included game scripts
+
+`scripts/` contains Luau scripts used to build game content from an agent, pushed into Studio via the daemon:
+
+- `hammer_v2.lua` — "Hammer" building tool: block panel, ghost preview with rotation arrow, R/T rotate & flip, mobile buttons.
+- `remover.lua` — "Remover" tool: hovers highlight build pieces and removes them with a click.
+- `create_hammer.lua`, `fix_hammer.lua`, `fix_hammer2.lua` — earlier iterations / patch history.
+
+They are run inside Studio (through `execute_luau`) to build/patch `ServerStorage`, `StarterPack`, and the RemoteEvents used by the tools.
+
 ## How it works
 
 - `manager` goroutine spawns the proxy and reads JSON-RPC responses from its stdout; it restarts the proxy if the process dies.
